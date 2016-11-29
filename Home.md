@@ -1,6 +1,6 @@
-## Welcome to `Caliburn.Micro.Contrib.Controller` wiki!
-
 ![Icon](https://raw.githubusercontent.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/master/assets/noun_710304_cc.png)
+
+## Welcome to `Caliburn.Micro.Contrib.Controller` wiki!
 
 ### Where can I ask questions?
 
