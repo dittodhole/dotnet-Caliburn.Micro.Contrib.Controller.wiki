@@ -108,7 +108,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 
 In this scenario, a simple interception won't suffice, so we are skipping the invocation on the view model with `, SkipInvocation = true`. You can transparently ensure the invocation on the view model with `, SkipInvocation = false` (default).
 
-The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for incepting the proxy between view model and controller.
+The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for inserting the proxy between view model and controller.
 
 ## Controller routines
 
