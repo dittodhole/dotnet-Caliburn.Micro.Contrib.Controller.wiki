@@ -19,9 +19,9 @@ public abstract class MainViewModel : <(I)Screen>
 } 
 ```
 
-> This down-side also has its benefits: No dependencies by the view model, which makes testing this layer *nearly* obsolete. *(Who's going to test a state?)*
+> This down-side also has its benefits: No dependencies by the view model, which makes testing this layer *nearly* obsolete. *(Who's going to test a state anyway?)*
 
-Additionally, you should **not** register your VM class in the vanilla container (`Caliburn.Micro.IoC`, or `Caliburn.Micro.SimpleContainer` and its extensions available on the `Caliburn.Micro.BootstrapperBase`)!
+Additionally, you should **not** register your VM class in the vanilla container (`Caliburn.Micro.IoC`, or `Caliburn.Micro.SimpleContainer` and its extensions available on `Caliburn.Micro.BootstrapperBase`)!
 
 You can now define `abstract` or `virtual` methods for a convention-based invocation:
 
