@@ -89,7 +89,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-Now, let's intercept us `void MainViewModel.SayHello()`:
+Now, let's intercept `void MainViewModel.SayHello()`:
 
 ```
 using Caliburn.Micro;
