@@ -3,7 +3,7 @@ Getting the first steps right is a lot easier, after understanding [MVVMC (MMVC 
 Disclaimer:
 > The following example is wildly exaggerated - but this should show all the basic concepts in one example. 
 
-### View models (aka Screens)
+## View models (aka Screens)
 
 As there is currently no deeper integration with any DI-Framework (Autofac is planned), VM classes should be defined as `abstract` (`sealed` **not!!**), with a public, parameterless constructor to easily integrate with the vanilla framework:
 
@@ -41,7 +41,7 @@ public abstract class MainViewModel : <(I)Screen>
 
 Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-ScreenInterceptor.md#example-injecting-ihandle-into-view-model) you don't have to implement `IHandler<T>`, `IHandlerWithCoroutine<T>`, or `IHandlerWitTask<T>` to intercept published messages in your controller.
 
-### Controller
+## Controller
 
 Controllers are your now your central unit - Let's define one:
 
@@ -110,7 +110,7 @@ In this scenario, a simple interception won't suffice, so we are skipping the in
 
 The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for incepting the proxy between view model and controller.
 
-### Controller routines
+## Controller routines
 
 > Composition over intheritance
 
