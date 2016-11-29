@@ -39,7 +39,7 @@ public abstract class MainViewModel : <(I)Screen>
 } 
 ```
 
-Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-ScreenInterceptor.md#example-injecting-ihandle-into-view-model) you don't have to implement `IHandler<T>`, `IHandlerWithCoroutine<T>`, or `IHandlerWitTask<T>` to intercept published messages in your controller.
+Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-ScreenInterceptor#example-injecting-ihandle-into-view-model) you don't have to implement `IHandler<T>`, `IHandlerWithCoroutine<T>`, or `IHandlerWitTask<T>` to intercept published messages in your controller.
 
 ## Controller
 
