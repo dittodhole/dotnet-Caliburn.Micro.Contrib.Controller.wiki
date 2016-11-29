@@ -9,7 +9,7 @@ Task<TController> ShowDialogAsync<TControll>(**object options**, object context,
 
 The parameters `context` and `settings` are known from the underlying Caliburn.Micro implemenetation, but `options` is the parameter you can base your decisions on.
 
-With overriding `GetScreenType` one can simply control the creation (and displaying) of screens according to some options:
+With overriding `GetScreenType` one can simply control the creation (and displaying) of screens according to `options`:
 
 ```
 using Caliburn.Micro;
