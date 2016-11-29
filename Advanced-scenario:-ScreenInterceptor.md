@@ -21,6 +21,7 @@ public sealed class MainController : ControllerBase<MainViewModel>,
 {
   /* ... */
 
+  [UsedImplicitly]
   [ScreenMethodLink(SkipInvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
   public void Handle([NotNull] MainViewModel mainViewModel,
                      [NotNull] MainViewModel.Close message)
