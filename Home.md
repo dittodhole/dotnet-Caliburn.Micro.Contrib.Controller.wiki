@@ -10,9 +10,9 @@
 
 - [MVVMC (MMVC w/ Controller)](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC)
 - [First steps](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps)
-- [Advanced scenario: `ScreenInterceptor`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-ScreenInterceptor.md)
-- [Advanced scenario: Adapt the creation of screens](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-Adapt-the-creation-of-screens.md)
+- [Advanced scenario: `ScreenInterceptor`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-ScreenInterceptor)
+- [Advanced scenario: Adapt the creation of screens](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-Adapt-the-creation-of-screens)
 - [Advanced scenario: `Conductor`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-Conductor.md)
-- [Advanced scenario: Interacting with controller routines](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-Interacting-with-controller-routines.md)
+- [Advanced scenario: Interacting with controller routines](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario-Interacting-with-controller-routines)
 
 tbd
