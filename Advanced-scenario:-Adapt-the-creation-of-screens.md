@@ -1,4 +1,4 @@
-One key benefit of the introduction of a controller is that you can control, which concrete view model is created, and how it is going to be shaped.
+One key benefit of the introduction of a controller is that you can control the concrete screen that is created, and how it is going to be shaped.
 
 The root of these variations is located in the signature of `Controller.ShowWindowAsync` and `Controller.ShowDialogAsync`:
 
