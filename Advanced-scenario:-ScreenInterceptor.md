@@ -2,7 +2,7 @@ tbd
 
 ### Example: Injecting `IHandle` into view model
 
-In order to easy devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
+In order to simplify devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
 
 ```
 using Caliburn.Micro;
