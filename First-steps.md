@@ -98,6 +98,7 @@ using JetBrains.Annotations;
 
 public sealed class MainController : ControllerBase<MainViewModel>
 {
+  [UsedImplicitly]
   [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), SkipInvocation = true)]
   public void SayHello([NotNull] MainViewModel screen)
   {
