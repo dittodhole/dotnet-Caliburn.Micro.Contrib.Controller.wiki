@@ -39,7 +39,7 @@ public abstract class MainViewModel : <(I)Screen>
 } 
 ```
 
-Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-ScreenInterceptor#example-injecting-ihandle-into-view-model) you don't have to implement `IHandler<T>`, `IHandlerWithCoroutine<T>`, or `IHandlerWitTask<T>` to intercept published messages in your controller.
+Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-ScreenInterceptor#example-injecting-ihandle-into-view-model) you don't have to implement `IHandle<T>`, `IHandleWithCoroutine<T>`, or `IHandleWitTask<T>` to intercept published messages in your controller.
 
 ## Controller
 
@@ -99,7 +99,7 @@ using JetBrains.Annotations;
 public sealed class MainController : ControllerBase<MainViewModel>
 {
   [UsedImplicitly]
-  [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), SkipInvocation = true)]
+  [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), Skipvocation = true)]
   public void SayHello([NotNull] MainViewModel screen)
   {
     screen.Result = $"Hello {screen.Name}";
@@ -107,7 +107,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-In this scenario, a simple interception won't suffice, so we are skipping the invocation on the view model with `, SkipInvocation = true`. You can transparently ensure the invocation on the view model with `, SkipInvocation = false` (default).
+In this scenario, a simple interception won't suffice, so we are skipping the invocation on the view model with `, Skipvocation = true`. You can transparently ensure the invocation on the view model with `, Skipvocation = false` (default).
 
 The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for inserting the proxy between view model and controller.
 
