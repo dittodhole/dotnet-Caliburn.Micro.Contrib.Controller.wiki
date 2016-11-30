@@ -18,8 +18,6 @@ using Jetbrains.Annotations;
 
 public sealed class MainController : ControllerBase<MainViewModel>
 {
-  /* ... */
-
   public override Type GetScreenType([CanBeNull] object options)
   {
     return base.GetScreenType(options);
@@ -38,8 +36,6 @@ using Jetbrains.Annotations;
 
 public sealed class MainController : ControllerBase<MainViewModel>
 {
-  /* ... */
-
   public override IScreen CreateScreen([CanBeNull] object options)
   {
     var screen = (MainViewModel) base.CreateScreen(options);
