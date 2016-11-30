@@ -218,6 +218,7 @@ public sealed class Boostrapper : BootstrapperBase
     this.Initialize();
   }
 
+  [NotNull]
   private SimpleContainer Container { get; } = new SimpleContainer();
 
   protected override void Configure()
