@@ -86,7 +86,7 @@ The reason for such an adaptor-like approach is the fact that WPF is basically b
 
 There is no possibility for the `GUI` to directly communicate with the `Controller`, instead we are (ab)using the `View` for this.
 
-To be even more specific: As `Caliburn.Micro` is the underlying framework, a proxy has to be placed between `View` and `ViewModel`, which directs the UI-commands to the `Controller`. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
+To be even more specific: As `Caliburn.Micro` is the underlying framework, a proxy has to be placed between `View` and `ViewModel`, which redirects the UI-commands to the `Controller` and leaves the bindings untouched. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
 
 ```
    .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
