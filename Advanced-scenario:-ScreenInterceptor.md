@@ -1,6 +1,6 @@
 tbd
 
-### Example: Injecting `IHandle` into view model
+### Example: Injecting `IHandle` into the VM class
 
 In order to simplify devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
 
@@ -22,7 +22,7 @@ public sealed class MainController : ControllerBase<MainViewModel>,
   /* ... */
 
   [UsedImplicitly]
-  [ScreenMethodLink(SkipInvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
+  [ScreenMethodLink(Skipvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
   public void Handle([NotNull] MainViewModel mainViewModel,
                      [NotNull] MainViewModel.Close message)
   {
