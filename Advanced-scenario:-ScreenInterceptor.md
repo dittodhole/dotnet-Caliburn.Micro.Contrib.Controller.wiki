@@ -22,7 +22,7 @@ public sealed class MainController : ControllerBase<MainViewModel>,
   /* ... */
 
   [UsedImplicitly]
-  [ScreenMethodLink(Skipvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
+  [ScreenMethodLink(SkipInvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
   public void Handle([NotNull] MainViewModel mainViewModel,
                      [NotNull] MainViewModel.Close message)
   {
