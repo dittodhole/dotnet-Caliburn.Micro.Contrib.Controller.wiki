@@ -16,7 +16,6 @@ Yet, a definite definition is to be made :tada:
 ### Model-view-controller (MVC)
 
 ```
-             Input                                              Output
    .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
  .`        `.     .`        `.     .`        `.     .`        `.     .`        `. 
 /            \   /            \   /            \   /            \   /            \
@@ -24,23 +23,27 @@ Yet, a definite definition is to be made :tada:
 \            /   \            /   \            /   \            /   \            /
  '.        .'     '.        .'     '.        .'     '.        .'     '.        .' 
    '------'         '------'         '------'         '------'         '------'   
-                       |                                 ^
-                       '---------------------------------'
 ```
 (copied and translated from http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/mvc)
 
 ### Model-view-viewmodel (MVVM)
 
 ```
-           Input
-   .-""""-. ----->  .-""""-.         .-""""-.         .-""""-.   
- .`        `.     .`        `. --> .`        `.     .`        `. 
-/            \   /            \   /            \ > /            \
-;    GUI     ;   ;    View    ;   ; View Model ;   ;    Model   ;
-\            /   \            /   \            / < \            /
- '.        .'     '.        .' <++ '.        .'     '.        .' 
-   '------' <-----  '------'         '------'         '------'   
-           Output
+   .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
+ .`        `.     .`        `.     .`        `.     .`        `.     .`        `. 
+/            \   /            \   /            \   /            \   /            \
+;    GUI     ;-->;    View    ;-->; View Model ;++>;    View    ;-->;    GUI     ;
+\            /   \            /   \            /   \            /   \            /
+ '.        .'     '.        .'     '.        .'     '.        .'     '.        .' 
+   '------'         '------'         '------'         '------'         '------'   
+                                    ( \/  /\ )  
+                                     .-""""-.   
+                                   .`        `. 
+                                  /            \
+                                  ;    Model   ;
+                                  \            /
+                                   '.        .' 
+                                     '------'   
 ```
 
 The `+++`-line symbolizes an indirect dependency between the `View Model` and `View` - this is possible, due the implementation of a mediator, eg [Data Binding (WPF)](https://msdn.microsoft.com/en-us/library/ms750612).
@@ -52,16 +55,14 @@ Thanks to this type of dependency one can reuse the `View Model` and the `Model`
 The main motiviation for the introduction of a `Controller` is the blending of state and logic in on entity (`View Model`) :yum:. To make the concrete shape of the state exchangeable, a `Controller` is introduced, which can create different `Model-view-viewmodel`-triads according to the needs of the input.
 
 ```
-             Input                                              Output
    .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
  .`        `.     .`        `.     .`        `.     .`        `.     .`        `. 
 /            \   /            \   /            \   /            \   /            \
-;    GUI     ;-->; Controller ;-->; View Model ;-->;    View    ;-->;    GUI     ;
+;    GUI     ;-->; Controller ;-->; View Model ;++>;    View    ;-->;    GUI     ;
 \            /   \            /   \            /   \            /   \            /
  '.        .'     '.        .'     '.        .'     '.        .'     '.        .' 
    '------'         '------'         '------'         '------'         '------'   
-                       |               |  ^              ^
-                       |               \/ |              |
+                       |            ( \/  /\ )           ^
                        |             .-""""-.            |
                        |           .`        `.          |
                        |          /            \         |
@@ -84,3 +85,23 @@ The reason for such an adaptor-like approach is the fact that WPF is basically b
 There is no possibility for the `GUI` to directly communicate with the `Controller`, instead we are (ab)using the `View` for this.
 
 To be even more specific: As `Caliburn.Micro` is the underlying framework, a proxy has to be placed between `View` and `ViewModel`, which directs the UI-commands to the `Controller`. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
+
+```
+   .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
+ .`        `.     .`        `.     .`        `.     .`        `.     .`        `.     .`        `. 
+/            \   /            \   /            \   /            \   /            \   /            \
+;    GUI     ;-->;    View    ;-->;    Proxy   ;-->; Controller ;-->; View Model ;++>;    View    ;
+\            /   \            /   \            /   \            /   \            /   \            /
+ '.        .'     '.        .'     '.        .'     '.        .'     '.        .'     '.        .' 
+   '------'         '------'         '------'         '------'         '------'         '------'   
+                                        |            ( \/  /\ )           ^
+                                        |             .-""""-.            |
+                                        |           .`        `.          |
+                                        |          /            \         |
+                                        |          ;    Model   ;         |
+                                        |          \            /         |
+                                        |           '.        .'          |
+                                        |             '------'            |
+                                        |                                 |
+                                        '---------------------------------'
+```
