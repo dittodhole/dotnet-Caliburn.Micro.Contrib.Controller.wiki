@@ -89,7 +89,7 @@ There is no possibility for the `GUI` to directly communicate with the `Controll
 
 #### TL;DR
 
-A proxy is placed between `View` and `ViewModel`, which redirects the UI-commands to the `Controller` and leaves the bindings untouched. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
+A proxy is placed between `View` and `ViewModel`, which [redirects the UI-commands](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-ScreenInterceptor) to the `Controller` and leaves the bindings untouched. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
 
 > So that the `View Model` becomes a dumb state class. :smirk:
 
