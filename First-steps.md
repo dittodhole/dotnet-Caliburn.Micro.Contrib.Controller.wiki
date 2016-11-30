@@ -99,7 +99,7 @@ using JetBrains.Annotations;
 public sealed class MainController : ControllerBase<MainViewModel>
 {
   [UsedImplicitly]
-  [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), Skipvocation = true)]
+  [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), SkipInvocation = true)]
   public void SayHello([NotNull] MainViewModel screen)
   {
     screen.Result = $"Hello {screen.Name}";
@@ -107,7 +107,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-In this scenario, a simple interception won't suffice, so we are skipping the invocation on the view model with `, Skipvocation = true`. You can transparently ensure the invocation on the view model with `, Skipvocation = false` (default).
+In this scenario, a simple interception won't suffice, so we are skipping the invocation on the view model with `, SkipInvocation = true`. You can transparently ensure the invocation on the view model with `, SkipInvocation = false` (default).
 
 The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for inserting the proxy between view model and controller.
 
