@@ -49,7 +49,7 @@ Yet, a definite definition is to be made :tada:
                                      '------'   
 ```
 
-The `+++`-line symbolizes an indirect dependency between the `View Model` and `View` - this is possible, due the implementation of a mediator, eg [Data Binding (WPF)](https://msdn.microsoft.com/en-us/library/ms750612).
+The `+++`-line symbolizes an indirect dependency between the `View Model` and `View` - this is possible, due the implementation of a mediator, ie [Data Binding (WPF)](https://msdn.microsoft.com/en-us/library/ms750612).
 
 Thanks to this type of dependency one can reuse the `View Model` and the `Model` for other applications, such as unit tests.
 
