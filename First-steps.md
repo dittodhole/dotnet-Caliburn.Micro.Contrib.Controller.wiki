@@ -43,7 +43,7 @@ Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Cont
 
 ## Controller
 
-Controllers are your now your central unit - Let's define one:
+Controllers are now your central unit - Let's define one:
 
 ```
 using Caliburn.Micro;
