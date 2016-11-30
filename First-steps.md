@@ -1,6 +1,7 @@
 Getting the first steps right is a lot easier, after understanding [MVVMC (MMVC w/ Controller)](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC), and the API reflecting this architecture.
 
-Disclaimer:
+### Disclaimer
+
 > The following example is wildly exaggerated - but this should show all the basic concepts in one example. 
 
 ## View models (aka Screens)
