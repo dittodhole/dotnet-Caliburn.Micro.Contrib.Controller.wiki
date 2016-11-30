@@ -39,14 +39,14 @@ Yet, a definite definition is to be made :tada:
 \            /   \            /   \            /   \            /   \            /
  '.        .'     '.        .'     '.        .'     '.        .'     '.        .' 
    '------'         '------'         '------'         '------'         '------'   
-                                    ( \/  /\ )  
-                                     .-""""-.   
-                                   .`        `. 
-                                  /            \
-                                  ;    Model   ;
-                                  \            /
-                                   '.        .' 
-                                     '------'   
+                   ( \/  /\ )  
+                    .-""""-.   
+                  .`        `. 
+                 /            \
+                 ;    Model   ;
+                 \            /
+                  '.        .' 
+                    '------'   
 ```
 
 The `+++`-line symbolizes an indirect dependency between the `View Model` and `View` - this is possible, due the implementation of a mediator, ie [Data Binding (WPF)](//msdn.microsoft.com/en-us/library/ms750612).
