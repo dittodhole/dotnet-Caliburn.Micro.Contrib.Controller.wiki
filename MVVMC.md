@@ -108,6 +108,6 @@ To be even more specific: As `Caliburn.Micro` is the underlying framework, a pro
                                         '---------------------------------'
 ```
 
-As a side note: [The original architecture](http://3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` holding a `Controller` and forwarding all the calls to the `Controler`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
+As a side note: [The original architecture](http://3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` to hold a `Controller` to forward the UI-commands to the `Controller`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
 
 In the favor of dev experience, an automagically generated `Proxy` is placed before the `View Model` to take the responsibility of routing, so that the `View Model` become a dumb state class. :smirk:
