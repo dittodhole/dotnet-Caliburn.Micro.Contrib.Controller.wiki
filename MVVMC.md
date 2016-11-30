@@ -81,7 +81,7 @@ The main motiviation for the introduction of a `Controller` is the blending of s
 
 This is a special form of MVVMC, which is implemented with `Caliburn.Micro.Contrib.Controller` for [`Caliburn.Micro`](https://github.com/Caliburn-Micro/Caliburn.Micro/).
 
-The reason for such an adaptor-like approach is the fact that WPF is basically based on (or at least strongly influenced by) MVVM, and thanks to this fact, there exist many powerful MVVM frameworks, `Caliburn.Micro` being one of them.
+The reason for such an adaptor-like approach is the fact that WPF is basically based on (or at least strongly influenced by) MVVM, and thanks to this fact, there exist many powerful MVVM frameworks, [`Caliburn.Micro`](https://github.com/Caliburn-Micro/Caliburn.Micro/) being one of them.
 
 #### So, why is "MVVM w/ Controller" not really MVVMC?
 
