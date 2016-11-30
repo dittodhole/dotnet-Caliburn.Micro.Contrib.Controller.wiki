@@ -1,4 +1,4 @@
-Getting the first steps right is a lot easier, after understanding [MVVMC (MMVC w/ Controller)](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC), and the API reflecting this architecture.
+Getting the first steps right is a lot easier, after understanding [MMVC w/ Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC#mvvm-w-controller).
 
 ### Disclaimer
 
