@@ -86,7 +86,11 @@ The reason for such an adaptor-like approach is the fact that WPF is basically b
 
 There is no possibility for the `GUI` to directly communicate with the `Controller`, instead we are (ab)using the `View` for this.
 
-To be even more specific: As `Caliburn.Micro` is the underlying framework, a proxy has to be placed between `View` and `ViewModel`, which redirects the UI-commands to the `Controller` and leaves the bindings untouched. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
+[The original architecture](http://3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` holding a `Controller` to forward the UI-commands to the `Controller`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
+
+To be even more specific: A proxy is placed between `View` and `ViewModel`, which redirects the UI-commands to the `Controller` and leaves the bindings untouched. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
+
+> So that the `View Model` becomes a dumb state class. :smirk:
 
 ```
    .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
@@ -107,7 +111,3 @@ To be even more specific: As `Caliburn.Micro` is the underlying framework, a pro
                                         |                                 |
                                         '---------------------------------'
 ```
-
-As a side note: [The original architecture](http://3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` to hold a `Controller` to forward the UI-commands to the `Controller`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
-
-In the favor of dev experience, an automagically generated `Proxy` is placed before the `View Model` to take the responsibility of routing, so that the `View Model` become a dumb state class. :smirk:
