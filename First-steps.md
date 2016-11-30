@@ -140,7 +140,7 @@ public sealed class DefaultDisplayNameRoutine : ControllerRoutineBase
   }
 
   /// <remarks>Should be used to detach events</remarks>
-  public override void OnDeactivate(IScreen screen,
+  public override void OnDeactivate([NotNull] IScreen screen,
                                     bool close)
   {
     base.OnDeactivate(screen,
@@ -148,14 +148,14 @@ public sealed class DefaultDisplayNameRoutine : ControllerRoutineBase
   }
 
   /// <remarks>Should be used for funky UI stuff (like initial validation, initial focus, ... stuff ... :beers:)</remarks>
-  public override void OnViewReady(IScreen screen,
+  public override void OnViewReady([NotNull] IScreen screen,
                                    object view)
   {
     base.OnViewReady(screen,
                      view);
   }
 
-  public override void OnClose(IScreen screen,
+  public override void OnClose([NotNull] IScreen screen,
                                bool? dialogResult = null)
   {
     base.OnClose(screen,
@@ -193,8 +193,6 @@ public sealed class MainController : ControllerBase<MainViewModel>
 {
   public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine)
     : base (defaultDisplayNameRoutine)
-
-  /* ... */
 }
 ```
 
