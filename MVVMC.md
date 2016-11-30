@@ -2,10 +2,11 @@ MVVMC is a combination of [Model-view-controller (MVC)](https://en.wikipedia.org
 
 This pattern is not new, there are already some publications available:
 
-- (2010) http://trelford.com/blog/post/MVMMC-e28093-MVVM-grows-a-Controller.aspx
-- (2012) http://skimp-blog.blogspot.co.at/2012/02/mvvm-is-dead-long-live-mvvmc.html
-- (2014) http://kev-sharp.blogspot.co.at/2014/05/mvvmc-thought-experiment.html
-- (2016) https://github.com/macdevnet/mvvmc-demo
+- (2010) *MVMMC – MVVM Grows A Controller* http://trelford.com/blog/post/MVMMC-e28093-MVVM-grows-a-Controller.aspx
+- (2010) *MVC/MVVM is not an either/or choice.* http://stackoverflow.com/a/3540895/57508
+- (2012) *MVVM is dead, long live MVVMC!* http://skimp-blog.blogspot.co.at/2012/02/mvvm-is-dead-long-live-mvvmc.html
+- (2014) *MVVMC thought experiment* http://kev-sharp.blogspot.co.at/2014/05/mvvmc-thought-experiment.html
+- (2016) *Sample code from MVVM-C In Practice Talk* https://github.com/macdevnet/mvvmc-demo
 
 Yet, a definite definition is to be made :tada:
 
@@ -52,7 +53,7 @@ Thanks to this type of dependency one can reuse the `View Model` and the `Model`
 
 ### Model-view-viewmodel-controller (MVVMC)
 
-The main motiviation for the introduction of a `Controller` is the blending of state and logic in on entity (`View Model`) :yum:. To make the concrete shape of the state exchangeable, a `Controller` is introduced, which can create different `Model-view-viewmodel`-triads according to the needs of the input.
+The main motiviation for the introduction of a `Controller` is the blending of state and logic in one entity (`View Model`) :yum:. To make the concrete shape of the state exchangeable, a `Controller` is introduced, which can create different `Model-view-viewmodel`-triads according to the needs of the input, showing the same date in a different shape.
 
 ```
    .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
@@ -105,3 +106,7 @@ To be even more specific: As `Caliburn.Micro` is the underlying framework, a pro
                                         |                                 |
                                         '---------------------------------'
 ```
+
+As a side note: [The original architecture](http://3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` holding a `Controller` and forwarding all the calls to the `Controler`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
+
+In the favor of dev experience, an automagically generated `Proxy` is placed before the `View Model` to take the responsibility of routing, so that the `View Model` become a dumb state class. :smirk:
