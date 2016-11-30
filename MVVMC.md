@@ -88,7 +88,9 @@ There is no possibility for the `GUI` to directly communicate with the `Controll
 
 [The original architecture](http://3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` holding a `Controller` to forward the UI-commands to the `Controller`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
 
-To be even more specific: A proxy is placed between `View` and `ViewModel`, which redirects the UI-commands to the `Controller` and leaves the bindings untouched. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
+#### TL;DR
+
+A proxy is placed between `View` and `ViewModel`, which redirects the UI-commands to the `Controller` and leaves the bindings untouched. This is also the reason for [the savage requirements for `ViewModel` classes](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-models-aka-screens), hence making the injection of the proxy as transparent as possible.
 
 > So that the `View Model` becomes a dumb state class. :smirk:
 
