@@ -1,4 +1,4 @@
-MVVMC is a combination of [Model-view-controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) and [Model-view-viewmodel (MVVM)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel), to get [the best of both worlds](http://giphy.com/gifs/dance-miley-cyrus-beach-eTA5vkkheUr6w).
+MVVMC is a combination of [Model-view-controller (MVC)](//en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) and [Model-view-viewmodel (MVVM)](//en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel), to get [the best of both worlds](//giphy.com/gifs/dance-miley-cyrus-beach-eTA5vkkheUr6w).
 
 This pattern is not new, there are already some publications available:
 
@@ -49,7 +49,7 @@ Yet, a definite definition is to be made :tada:
                                      '------'   
 ```
 
-The `+++`-line symbolizes an indirect dependency between the `View Model` and `View` - this is possible, due the implementation of a mediator, ie [Data Binding (WPF)](https://msdn.microsoft.com/en-us/library/ms750612).
+The `+++`-line symbolizes an indirect dependency between the `View Model` and `View` - this is possible, due the implementation of a mediator, ie [Data Binding (WPF)](//msdn.microsoft.com/en-us/library/ms750612).
 
 Thanks to this type of dependency one can reuse the `View Model` and the `Model` for other applications, such as unit tests.
 
@@ -79,15 +79,15 @@ The main motiviation for the introduction of a `Controller` is the blending of s
 
 ### "MVVM w/ Controller"
 
-This is a special form of MVVMC, which is implemented with `Caliburn.Micro.Contrib.Controller` for [`Caliburn.Micro`](https://github.com/Caliburn-Micro/Caliburn.Micro/).
+This is a special form of MVVMC, which is implemented with `Caliburn.Micro.Contrib.Controller` for [`Caliburn.Micro`](//github.com/Caliburn-Micro/Caliburn.Micro/).
 
-The reason for such an adaptor-like approach is the fact that WPF is basically based on (or at least strongly influenced by) MVVM, and thanks to this fact, there exist many powerful MVVM frameworks, [`Caliburn.Micro`](https://github.com/Caliburn-Micro/Caliburn.Micro/) being one of them.
+The reason for such an adaptor-like approach is the fact that WPF is basically based on (or at least strongly influenced by) MVVM, and thanks to this fact, there exist many powerful MVVM frameworks, [`Caliburn.Micro`](//github.com/Caliburn-Micro/Caliburn.Micro/) being one of them.
 
 #### So, why is "MVVM w/ Controller" not really MVVMC?
 
 There is no possibility for the `GUI` to directly communicate with the `Controller`, instead we are (ab)using the `View` for this.
 
-[The original architecture](http://3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` holding a `Controller` to forward the UI-commands to the `Controller`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
+[The original architecture](//3.bp.blogspot.com/-Zi6dIV_ezq4/T0P2_C95EWI/AAAAAAAAAA0/_617juPdH8Q/s1600/SkimpArchitecture-small.jpg) places the `View Model` before the `Controller`, which also enforces the `View Model` holding a `Controller` to forward the UI-commands to the `Controller`. This felt a bit too *vanilla*, aka tedious boiler code to be produced en masse.
 
 #### TL;DR
 
