@@ -43,6 +43,8 @@ Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Cont
 
 ## Controller
 
+![](https://media.giphy.com/media/d2Z7NqwF3yImFNHW/giphy.gif)
+
 Controllers are now your central unit - Let's define one:
 
 ```
@@ -196,6 +198,8 @@ public sealed class MainController : ControllerBase<MainViewModel>
 ```
 
 ## Enter the controller
+
+![](https://media.giphy.com/media/KreVik6m7FSWQ/giphy.gif)
 
 Instead of making use of `Caliburn.Micro.BootstrapperBase.DisplayRootViewFor`, we now interact with `Caliburn.Micro.Contrib.Controller.Controller.ShowWindowAsync` or `Caliburn.Micro.Contrib.Controller.Controller.ShowDialogAsync`:
 
