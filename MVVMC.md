@@ -12,7 +12,8 @@ Yet, a definite definition is to be made :tada:
 
 ### Disclaimer
 
-> **There are 10 people with 12 opinions.** If you have any issues with the definitions, want to extend the sections, ... please get in contact with me directly. :hatched_chick: https://twitter.com/dittodhole
+> **There are 10 people with 12 opinions.** If you have any issues with the definitions, want to extend the sections, ... please get in contact with me directly.
+> :hatched_chick: https://twitter.com/dittodhole
 
 ### Model-view-controller (MVC)
 
