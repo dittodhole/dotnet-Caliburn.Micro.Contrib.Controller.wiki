@@ -5,6 +5,7 @@ This pattern is not new, there are already some publications available:
 - (2010) *MVMMC – MVVM Grows A Controller* http://trelford.com/blog/post/MVMMC-e28093-MVVM-grows-a-Controller.aspx
 - (2010) *MVC/MVVM is not an either/or choice.* http://stackoverflow.com/a/3540895/57508
 - (2012) *MVVM is dead, long live MVVMC!* http://skimp-blog.blogspot.co.at/2012/02/mvvm-is-dead-long-live-mvvmc.html
+- (2012) *Silverlight MVCVM – MVVM With Controllers* http://blog.hitechmagic.com/?page_id=513
 - (2014) *MVVMC thought experiment* http://kev-sharp.blogspot.co.at/2014/05/mvvmc-thought-experiment.html
 - (2016) *Sample code from MVVM-C In Practice Talk* https://github.com/macdevnet/mvvmc-demo
 
