@@ -99,7 +99,7 @@ using JetBrains.Annotations;
 public sealed class MainController : ControllerBase<MainViewModel>
 {
   [UsedImplicitly]
-  [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), SkipInvocation = true)]
+  [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), Skipvocation = true)]
   public void SayHello([NotNull] MainViewModel screen)
   {
     screen.Result = $"Hello {screen.Name}";
@@ -107,7 +107,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-In this scenario, a simple interception won't suffice, so we are skipping the invocation on the view model with `, SkipInvocation = true`. You can transparently ensure the invocation on the view model with `, SkipInvocation = false` (default).
+In this scenario, a simple interception won't suffice, so we are skipping the invocation on the view model with `, Skipvocation = true`. You can transparently ensure the invocation on the view model with `, Skipvocation = false` (default).
 
 The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for inserting the proxy between view model and controller.
 
@@ -115,7 +115,9 @@ The above code is essentially the same as leaving `MethodName = nameof(MainViewM
 
 > Composition over intheritance
 
-This approach gives you the possibility to write reusable and small units of code, which can be tested separately:
+![](http://3.bp.blogspot.com/-yQb2PmC63VY/VJmCl4aBI5I/AAAAAAAACPg/tZY6u4XSbtU/s1600/Why%2Bfavor%2Bcomposition%2Bover%2BInheritance%2Bin%2BJava.png)
+
+This approach gives you the possibility to write reusable and small units of code, which can be tested separately, to define common behavior for screens:
 
 ```
 using Caliburn.Micro.Contrib.Controller.ControllerRoutine;
