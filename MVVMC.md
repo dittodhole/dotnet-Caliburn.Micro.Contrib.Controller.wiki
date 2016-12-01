@@ -58,7 +58,7 @@ Thanks to this type of dependency one can reuse the `View Model` and the `Model`
 
 ### Model-view-viewmodel-controller (MVVMC)
 
-The main motiviation for the introduction of a `Controller` is the blending of state and logic in one entity (`View Model`) :yum:. To make the concrete shape of the state exchangeable, a `Controller` is introduced, which can create different `Model-view-viewmodel`-triads according to the needs of the input, showing the same date in a different shape.
+The main motivation for the introduction of a `Controller` is the blending of state and logic in one entity (`View Model`) :yum:. To make the concrete shape of the state exchangeable, a `Controller` is introduced, which can create different `Model-view-viewmodel`-triads according to the needs of the input, showing the same date in a different shape.
 
 ```
    .-""""-.         .-""""-.         .-""""-.         .-""""-.         .-""""-.   
