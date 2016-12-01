@@ -56,35 +56,35 @@ using JetBrains.Annotations;
 public sealed class MainController : ControllerBase<MainViewModel>
 {
   /// <remarks>Should be used to prepare <paramref name="screen" /></remarks>
-  protected override void OnInitialize([NotNull] MainViewModel screen)
+  public override void OnInitialize([NotNull] MainViewModel screen)
   {
     base.OnInitialize(screen);
   }
 
   /// <remarks>Should be used to attach events</remarks>
-  protected override void OnActivate([NotNull] MainViewModel screen)
+  public override void OnActivate([NotNull] MainViewModel screen)
   {
     base.OnActivate(screen);
   }
 
   /// <remarks>Should be used to detach events</remarks>
-  protected override void OnDeactivate([NotNull] MainViewModel screen,
-                                       bool close)
+  public override void OnDeactivate([NotNull] MainViewModel screen,
+                                    bool close)
   {
     base.OnDeactivate(screen,
                       close);
   }
 
   /// <remarks>Should be used for funky UI stuff (like initial validation, initial focus, ... stuff ... :beers:)</remarks>
-  protected override void OnViewReady([NotNull] MainViewModel screen,
-                                      [NotNull] object view)
+  public override void OnViewReady([NotNull] MainViewModel screen,
+                                   [NotNull] object view)
   {
     base.OnViewReady(screen,
                      view);
   }
 
-  protected override void OnClose([NotNull] MainViewModel screen,
-                                  bool? dialogResult = null)
+  public override void OnClose([NotNull] MainViewModel screen,
+                                bool? dialogResult = null)
   {
     base.OnClose(screen,
                  dialogResult);
