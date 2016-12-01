@@ -1,4 +1,4 @@
-Getting the first steps right is a lot easier, after understanding [MMVC w/ Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC#mvvm-w-controller).
+Getting the first steps right is a lot easier, after understanding [MVVM w/ Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC#mvvm-w-controller).
 
 ### Disclaimer
 
@@ -40,7 +40,7 @@ public abstract class MainViewModel : <(I)Screen>
 } 
 ```
 
-Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-ScreenInterceptor#example-injecting-ihandle-into-the-vm-class) you don't have to implement `IHandle<T>`, `IHandleWithCoroutine<T>`, or `IHandleWitTask<T>` to intercept published messages in your controller.
+Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-ScreenInterceptor#example-injecting-ihandle-into-the-vm-class) you don't have to implement `IHandle<T>`, `IHandleWithCoroutine<T>`, or `IHandleWithTask<T>` to intercept published messages in your controller.
 
 ## Controller
 
@@ -116,9 +116,9 @@ The above code is essentially the same as leaving `MethodName = nameof(MainViewM
 
 ## Controller routines
 
-> Composition over intheritance
+> Composition over inheritance
 
-![](http://3.bp.blogspot.com/-yQb2PmC63VY/VJmCl4aBI5I/AAAAAAAACPg/tZY6u4XSbtU/s1600/Why%2Bfavor%2Bcomposition%2Bover%2BInheritance%2Bin%2BJava.png)
+![](http://3.bp.blogspot.com/-yQb2PmC63VY/VJmCl4aBI5I/AAAAAAAACPg/tZY6u4XSbtU/s1600/Why+favor+composition+over+Inheritance+in+Java.png)
 
 This approach gives you the possibility to write reusable and small units of code, which can be tested separately, to define common behavior for screens:
 
@@ -210,9 +210,9 @@ using Caliburn.Micro;
 using Caliburn.Micro.Contrib.Controller;
 using JetBrains.Annotations;
 
-public sealed class Boostrapper : BootstrapperBase
+public sealed class Bootstrapper : BootstrapperBase
 {
-  public Boostrapper()
+  public Bootstrapper()
   {
     this.Initialize();
   }
