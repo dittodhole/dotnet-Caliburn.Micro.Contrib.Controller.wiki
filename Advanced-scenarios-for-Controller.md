@@ -119,7 +119,7 @@ Now any controller (... actually, ...) can publish a `MainViewModel.Close`-insta
 
 ## Example: Mix in the `View Model`
 
-Injecting additional behavior into the `View Model` can be useful for multiple reasons, such as writing a `Controller routine` that should automagically extend the `View Model` (see Example).
+Injecting additional behavior into the `View Model` can be useful for multiple reasons, such as writing a `Controller routine` that should automagically extend the `View Model` (see [`BlockingRoutine` for an actual example](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/blob/master/src/Caliburn.Micro.Contrib.Controller.Extras/ControllerRoutine/BlockingRoutine.cs)).
 
 Mixins can be defined on a `Controller routine`:
 
