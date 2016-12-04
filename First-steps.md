@@ -4,9 +4,9 @@ Getting the first steps right is a lot easier, after understanding [MVVM w/ Cont
 
 > The following example is wildly exaggerated - but this should show all the basic concepts in one example. 
 
-## View models (aka Screens)
+## `View Model` (aka Screen)
 
-As there is currently no deeper integration with any DI-Framework (Autofac is planned), VM classes should be defined as `abstract` (`sealed` **not!!**), with a public, parameterless constructor to easily integrate with the vanilla framework:
+VM classes should be defined as `abstract` (`sealed` **not!!**), with a public, parameterless constructor to easily integrate with the vanilla framework:
 
 ```
 using Caliburn.Micro;
@@ -42,11 +42,11 @@ public abstract class MainViewModel : <(I)Screen>
 
 Thanks to some [clever trick](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenario:-ScreenInterceptor#example-injecting-ihandle-into-the-vm-class) you don't have to implement `IHandle<T>`, `IHandleWithCoroutine<T>`, or `IHandleWithTask<T>` to intercept published messages in your controller.
 
-## Controller
+## `Controller`
 
 ![](https://media.giphy.com/media/d2Z7NqwF3yImFNHW/giphy.gif)
 
-Controllers are now your central unit - Let's define one:
+A `Controller` is your universal and central unit for the application ('s logic):
 
 ```
 using Caliburn.Micro;
@@ -114,13 +114,13 @@ In this scenario, a simple interception won't suffice, so we are skipping the in
 
 The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for inserting the adapter between view model and controller.
 
-## Controller routines
+## `Controller routine`
 
 > Composition over inheritance
 
 ![](http://3.bp.blogspot.com/-yQb2PmC63VY/VJmCl4aBI5I/AAAAAAAACPg/tZY6u4XSbtU/s1600/Why+favor+composition+over+Inheritance+in+Java.png)
 
-This approach gives you the possibility to write reusable and small units of code, which can be tested separately, to define common behavior for screens:
+This approach gives you the possibility to write reusable and small units of code, which can be tested separately, to define common behavior for the `View Model`:
 
 ```
 using Caliburn.Micro.Contrib.Controller.ControllerRoutine;
@@ -183,7 +183,7 @@ public sealed class DefaultDisplayNameRoutine : ControllerRoutineBase
 }
 ```
 
-And now let's define this as a constructor dependency of `MainController`:
+Finally, define this as a constructor dependency of `MainController`:
 
 ```
 using Caliburn.Micro.Contrib.Controller;
@@ -192,9 +192,31 @@ using JetBrains.Annotations;
 public sealed class MainController : ControllerBase<MainViewModel>
 {
   public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine)
-    : base (defaultDisplayNameRoutine)
+    : base(defaultDisplayNameRoutine)
 }
 ```
+
+### Interacting with a specific `Controller routine` in the `Controller`
+
+You can declare interest in a specific `Controller routine` in your `Controller`'s constructor:
+
+```
+using Caliburn.Micro.Contrib.Controller;
+using JetBrains.Annotations;
+
+public sealed class MainController : ControllerBase<MainViewModel>
+{
+  public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine)
+  {
+    this.DefaultDisplayNameRoutine = this.RegisterRoutine(defaultDisplayNameRoutine);
+  }
+
+  [NotNull]
+  private DefaultDisplayNameRoutine DefaultDisplayNameRoutine { get; }
+}
+```
+
+> Instead of calling the `base`-ctor with the `Controller routine` in question, set the instance to a local member and call `this.RegisterRoutine(controllerRoutine)`.
 
 ## Enter the controller
 
