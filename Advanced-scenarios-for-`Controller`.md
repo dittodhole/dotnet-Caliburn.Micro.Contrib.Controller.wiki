@@ -1,3 +1,5 @@
+## Example: Adapt the creation of screens
+
 One key benefit of the introduction of a controller is that you can control the concrete screen that is created, and how it is going to be shaped.
 
 The root of these variations is located in the signature of `Controller.ShowWindowAsync` and `Controller.ShowDialogAsync`:
@@ -63,3 +65,29 @@ public sealed class MainController : ControllerBase<MainViewModel>
 //                       };
 // Caliburn.Micro.Contrib.Controller.Controller.ShowWindowAsync<MainController>(creationOptions);
 ```
+
+## Example: Mix in the VM class
+
+Injecting additional behavior into the `View Model` can be useful for multiple reasons, such as writing a `Controller routine` that should automagically extend the `View Model` (see Example).
+
+Mixins can be defined on a `Controller routine`:
+
+```
+public class SomeControllerRoutine : ControllerRoutineBase,
+                                     IMixinControllerRoutine<SomeControllerRoutine.Mixin>
+{
+  public interface IMixin
+  {
+    string SomeProperty { get; set; }
+    void SomeMethod();
+  }
+
+  public class Mixin : IMixin
+  {
+    public string SomeProperty { get; set; }
+    public void SomeMethod() { /* ... */ }
+  }
+}
+```
+
+> **Caution:** Please be aware, that you have to implement additional `NotifyOfPropertyChange`-calls in your `Controller routine`, as [DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) cannot intercept events at this very moment.
