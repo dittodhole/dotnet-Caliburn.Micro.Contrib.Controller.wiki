@@ -10,5 +10,3 @@
  * [Example: Interact with a specific `Controller routine`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-interact-with-a-specific-controller-routine)
  * [Example: Injecting `IHandle` into the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-injecting-ihandle-into-the-view-model)
  * [Example: Mix in the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-mix-in-the-view-model)
-* Advanced scenario: Conductor
-* Advanced scenario: Interacting with controller routines
