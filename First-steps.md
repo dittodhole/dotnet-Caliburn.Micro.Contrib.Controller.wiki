@@ -196,28 +196,6 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-### Interacting with a specific `Controller routine` in the `Controller`
-
-You can declare interest in a specific `Controller routine` in your `Controller`'s constructor:
-
-```
-using Caliburn.Micro.Contrib.Controller;
-using JetBrains.Annotations;
-
-public sealed class MainController : ControllerBase<MainViewModel>
-{
-  public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine)
-  {
-    this.DefaultDisplayNameRoutine = this.RegisterRoutine(defaultDisplayNameRoutine);
-  }
-
-  [NotNull]
-  private DefaultDisplayNameRoutine DefaultDisplayNameRoutine { get; }
-}
-```
-
-> Instead of calling the `base`-ctor with the `Controller routine` in question, set the instance to a local member and call `this.RegisterRoutine(controllerRoutine)`.
-
 ## Enter the controller
 
 ![](https://media.giphy.com/media/KreVik6m7FSWQ/giphy.gif)
