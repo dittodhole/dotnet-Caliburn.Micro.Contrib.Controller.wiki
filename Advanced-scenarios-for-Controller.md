@@ -66,7 +66,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 // Caliburn.Micro.Contrib.Controller.Controller.ShowWindowAsync<MainController>(creationOptions);
 ```
 
-## Example: Mix in the VM class
+## Example: Mix in the `View Model`
 
 Injecting additional behavior into the `View Model` can be useful for multiple reasons, such as writing a `Controller routine` that should automagically extend the `View Model` (see Example).
 
