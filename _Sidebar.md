@@ -8,6 +8,7 @@
 * [ScreenInterceptor](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/ScreenInterceptor)
  * [Example: Injecting `IHandle` into the VM class](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/ScreenInterceptor#example-injecting-ihandle-into-the-vm-class)
 * [Advanced scenarios for Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller)
+ * [Example: Adapt the creation of the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-adapt-the-creation-of-the-view-model)
  * [Example: Mix in the VM class](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/ScreenInterceptor#example-mix-in-the-vm-class)
 * Advanced scenario: Conductor
 * Advanced scenario: Interacting with controller routines
