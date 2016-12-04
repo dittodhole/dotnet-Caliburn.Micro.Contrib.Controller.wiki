@@ -1,4 +1,4 @@
-## Example: Injecting `IHandle` into the VM class
+## Example: Injecting `IHandle` into the `View Model`
 
 In order to simplify devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
 
