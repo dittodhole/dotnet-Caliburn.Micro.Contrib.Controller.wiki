@@ -4,7 +4,7 @@
  * [View Model](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-model-aka-screen)
  * [Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#controller-aka-view-models-logic)
  * [Controller routine](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#controller-routine)
- * [Enter the controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#enter-the-controller)
+ * [Enter the controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#enter-the-controller-aka-lets-get-this-party-started)
 * [Advanced scenarios for Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller)
  * [Example: Adapt the creation of the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-adapt-the-creation-of-the-view-model)
  * [Example: Interact with a specific `Controller routine`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-interact-with-a-specific-controller-routine)
