@@ -30,7 +30,7 @@ public sealed class MainController : ControllerBase<MainViewModel>,
 Now any controller (... actually, ...) can publish a `MainViewModel.Close`-instance on `IEventAggregator`, as every screen is auto subscribed to `IEventAggregator` in `ScreenInterceptor.CreateProxiedScreen`.
 
 
-### Example: Mixin for VM class
+### Example: Mix in the VM class
 
 Injecting additional behavior into the `View Model` can be useful for multiple reasons, such as writing a `Controller routine` that should automagically extend the `View Model` (see Example).
 
