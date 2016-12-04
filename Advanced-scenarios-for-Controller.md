@@ -1,32 +1,3 @@
-## Example: Injecting `IHandle` into the `View Model`
-
-In order to simplify devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
-
-```
-using Caliburn.Micro;
-using Caliburn.Micro.Contrib.Controller;
-using JetBrains.Annotations;
-
-public abstract class MainViewModel : Screen
-{
-  public sealed class Close {}
-}
-
-public sealed class MainController : ControllerBase<MainViewModel>,
-                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close> // this is optional, just ensures a valid signature
-{
-  [UsedImplicitly]
-  [ScreenMethodLink(SkipInvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
-  public void Handle([NotNull] MainViewModel mainViewModel,
-                     [NotNull] MainViewModel.Close message)
-  {
-    mainViewModel.TryClose();
-  }
-}
-```
-
-Now any controller (... actually, ...) can publish a `MainViewModel.Close`-instance on `IEventAggregator`, as every screen is auto subscribed to `IEventAggregator` in `ScreenInterceptor.CreateProxiedScreen`.
-
 ## Example: Adapt the creation of the `View Model`
 
 One key benefit of the introduction of a controller is that you can control the concrete screen that is created, and how it is going to be shaped.
@@ -116,6 +87,35 @@ public sealed class MainController : ControllerBase<MainViewModel>
 ```
 
 > Instead of calling the `base`-ctor with the `Controller routine` in question, set the instance to a local member and call `this.RegisterRoutine(controllerRoutine)`.
+
+## Example: Injecting `IHandle` into the `View Model`
+
+In order to simplify devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
+
+```
+using Caliburn.Micro;
+using Caliburn.Micro.Contrib.Controller;
+using JetBrains.Annotations;
+
+public abstract class MainViewModel : Screen
+{
+  public sealed class Close {}
+}
+
+public sealed class MainController : ControllerBase<MainViewModel>,
+                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close> // this is optional, just ensures a valid signature
+{
+  [UsedImplicitly]
+  [ScreenMethodLink(SkipInvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
+  public void Handle([NotNull] MainViewModel mainViewModel,
+                     [NotNull] MainViewModel.Close message)
+  {
+    mainViewModel.TryClose();
+  }
+}
+```
+
+Now any controller (... actually, ...) can publish a `MainViewModel.Close`-instance on `IEventAggregator`, as every screen is auto subscribed to `IEventAggregator` in `ScreenInterceptor.CreateProxiedScreen`.
 
 ## Example: Mix in the `View Model`
 
