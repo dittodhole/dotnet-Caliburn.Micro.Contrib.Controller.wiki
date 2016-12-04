@@ -1,4 +1,4 @@
-## Example: Adapt the creation of screens
+## Example: Adapt the creation of the `View Model`
 
 One key benefit of the introduction of a controller is that you can control the concrete screen that is created, and how it is going to be shaped.
 
