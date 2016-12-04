@@ -2,7 +2,7 @@
 * [MVVMC](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC)
 * [First steps](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps)
  * [View Model](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#view-model-aka-screen)
- * [Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#controller)
+ * [Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#controller-aka-view-models-logic)
  * [Controller routine](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#controller-routine)
  * [Enter the controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/First-steps#enter-the-controller)
 * [Advanced scenarios for Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller)
