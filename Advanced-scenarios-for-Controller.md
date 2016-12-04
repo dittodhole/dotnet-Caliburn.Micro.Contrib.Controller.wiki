@@ -66,6 +66,28 @@ public sealed class MainController : ControllerBase<MainViewModel>
 // Caliburn.Micro.Contrib.Controller.Controller.ShowWindowAsync<MainController>(creationOptions);
 ```
 
+## Example: Interact with a specific `Controller routine`
+
+You can declare interest in a specific `Controller routine` in your `Controller`'s constructor:
+
+```
+using Caliburn.Micro.Contrib.Controller;
+using JetBrains.Annotations;
+
+public sealed class MainController : ControllerBase<MainViewModel>
+{
+  public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine)
+  {
+    this.DefaultDisplayNameRoutine = this.RegisterRoutine(defaultDisplayNameRoutine);
+  }
+
+  [NotNull]
+  private DefaultDisplayNameRoutine DefaultDisplayNameRoutine { get; }
+}
+```
+
+> Instead of calling the `base`-ctor with the `Controller routine` in question, set the instance to a local member and call `this.RegisterRoutine(controllerRoutine)`.
+
 ## Example: Mix in the `View Model`
 
 Injecting additional behavior into the `View Model` can be useful for multiple reasons, such as writing a `Controller routine` that should automagically extend the `View Model` (see Example).
