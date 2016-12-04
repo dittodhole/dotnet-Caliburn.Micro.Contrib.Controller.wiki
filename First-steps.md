@@ -196,7 +196,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-## Enter the controller
+## Enter the controller (aka _Let's get this party started!_)
 
 ![](https://media.giphy.com/media/KreVik6m7FSWQ/giphy.gif)
 
