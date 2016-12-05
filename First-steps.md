@@ -1,8 +1,6 @@
 Getting the first steps right is a lot easier, after understanding [MVVM w/ Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC#mvvm-w-controller).
 
-**Disclaimer**
-
-> The following example is wildly exaggerated - but this should show all the basic concepts in one example. 
+> **Disclaimer:** The following example is wildly exaggerated - but this should show all the basic concepts in one example. 
 
 ## `View Model` (aka Screen)
 
