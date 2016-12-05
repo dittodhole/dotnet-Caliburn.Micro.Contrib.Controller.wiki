@@ -114,6 +114,29 @@ In this scenario, a simple interception won't suffice, so we are skipping the in
 
 The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for inserting the adapter between view model and controller.
 
+Finally, you can also force an asynchronous execution of the controller's method by setting `CallAsync = true` even if the screen's method is defined as synchronous:
+
+```
+using System.Threading.Tasks;
+using Caliburn.Micro;
+using Caliburn.Micro.Contrib.Controller;
+using JetBrains.Annotations;
+
+public sealed class MainController : ControllerBase<MainViewModel>
+{
+  [UsedImplicitly]
+  [ScreenMethodLink(MethodName = nameof(MainViewModel.SayHello), CallAsync = true, CallBase = false)]
+  public async Task SayHelloAsync([NotNull] MainViewModel screen)
+  {
+    screen.Result = $"Hello {screen.Name}";
+  }
+}
+```
+
+### Caution
+
+> Defining the method's return-type as `Task<>` makes any inner `await`-call a possible deadlock scenario - To get around this, please use `await xxx.ConfigureAwait(false);`!
+
 ## `Controller routine`
 
 > Composition over inheritance
