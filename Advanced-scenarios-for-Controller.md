@@ -125,7 +125,7 @@ Mixins can be defined on a `Controller routine`:
 
 ```
 public class SomeControllerRoutine : ControllerRoutineBase,
-                                     IMixinControllerRoutine<SomeControllerRoutine.Mixin>
+                                     IControllerRoutineMixin<SomeControllerRoutine.Mixin>
 {
   public interface IMixin
   {
