@@ -131,9 +131,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-**Caution**
-
-> Defining the method's return-type as `Task<>` makes any inner `await`-call a possible deadlock scenario - To get around this, please use `await xxx.ConfigureAwait(false);`!
+> **Caution:** Defining the method's return-type as `Task<>` makes any inner `await`-call a possible deadlock scenario - To get around this, please use `await xxx.ConfigureAwait(false);`!
 
 ## `Controller routine`
 
