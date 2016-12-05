@@ -112,7 +112,7 @@ In this scenario, a simple interception won't suffice, so we are skipping the in
 
 The above code is essentially the same as leaving `MethodName = nameof(MainViewModel.SayHello)` out, as the annotated method's name is the fallback value for inserting the adapter between view model and controller.
 
-Finally, you can also force an asynchronous execution of the controller's method by setting `CallAsync = true` even if the screen's method is defined as synchronous:
+Finally, you can also force an asynchronous execution of the `Controller`'s method by setting `CallAsync = true` even if the `View Model`'s method is defined as synchronous:
 
 ```
 using System.Threading.Tasks;
