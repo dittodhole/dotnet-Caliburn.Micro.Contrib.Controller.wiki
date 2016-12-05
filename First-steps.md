@@ -1,6 +1,6 @@
 Getting the first steps right is a lot easier, after understanding [MVVM w/ Controller](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/MVVMC#mvvm-w-controller).
 
-### Disclaimer
+**Disclaimer**
 
 > The following example is wildly exaggerated - but this should show all the basic concepts in one example. 
 
@@ -133,7 +133,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 }
 ```
 
-### Caution
+**Caution**
 
 > Defining the method's return-type as `Task<>` makes any inner `await`-call a possible deadlock scenario - To get around this, please use `await xxx.ConfigureAwait(false);`!
 
