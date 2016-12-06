@@ -2,7 +2,7 @@
 
 One key benefit of the introduction of a controller is that you can control the concrete screen that is created, and how it is going to be shaped.
 
-The root of these variations is located in the signature of `Controller.ShowWindowAsync` and `Controller.ShowDialogAsync`:
+The root of these variations is located in the signature of `IControllerManager.ShowWindowAsync` and `IControllerManager.ShowDialogAsync`:
 
 ```
 Task<TController> ShowWindowAsync<TControll>(**object options**, object context, IDictionary<string, string> settings);
@@ -20,6 +20,7 @@ using Jetbrains.Annotations;
 
 public sealed class MainController : ControllerBase<MainViewModel>
 {
+  [NotNull]
   public override Type GetScreenType([CanBeNull] object options)
   {
     return base.GetScreenType(options);
@@ -38,6 +39,7 @@ using Jetbrains.Annotations;
 
 public sealed class MainController : ControllerBase<MainViewModel>
 {
+  [NotNull]
   public override IScreen CreateScreen([CanBeNull] object options)
   {
     var screen = (MainViewModel) base.CreateScreen(options);
@@ -63,7 +65,8 @@ public sealed class MainController : ControllerBase<MainViewModel>
 //                       {
 //                         Name = "Joe Doe"
 //                       };
-// Caliburn.Micro.Contrib.Controller.Controller.ShowWindowAsync<MainController>(creationOptions);
+// var controllerManager = IoC.Get<IControllerManager>();
+// controllerManager.ShowWindowAsync<MainController>(creationOptions);
 ```
 
 ## Example: Interact with a specific `Controller routine`
@@ -87,36 +90,6 @@ public sealed class MainController : ControllerBase<MainViewModel>
 ```
 
 > Instead of calling the `base`-ctor with the `Controller routine` in question, set the instance to a local member and call `this.RegisterRoutine(controllerRoutine)`.
-
-## Example: Injecting `IHandle` into the `View Model`
-
-In order to simplify devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
-
-```
-using Caliburn.Micro;
-using Caliburn.Micro.Contrib.Controller;
-using JetBrains.Annotations;
-
-public abstract class MainViewModel : Screen
-{
-  public sealed class Close {}
-}
-
-public sealed class MainController : ControllerBase<MainViewModel>,
-                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close>,
-                                     IScreenMixin<IHandle<MainViewModel.Close>>
-{
-  [UsedImplicitly]
-  [ScreenMethodLink(SkipInvocation = true)]
-  public void Handle([NotNull] MainViewModel mainViewModel,
-                     [NotNull] MainViewModel.Close message)
-  {
-    mainViewModel.TryClose();
-  }
-}
-```
-
-Now any controller (... actually, ...) can publish a `MainViewModel.Close`-instance on `IEventAggregator`, as every screen is auto subscribed to `IEventAggregator` in `ScreenInterceptor.CreateProxiedScreen`.
 
 ## Example: Mix in the `View Model`
 
@@ -158,3 +131,33 @@ public class SomeControllerRoutine : ControllerRoutineBase,
 
 > **Caution:** Please be aware, that you have to implement additional `NotifyOfPropertyChange`-calls in your `Controller routine`, as [DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) cannot intercept events at this very moment.  
 > **Caution:** You can define additional attributes to be injected on the class'-level but not on member-level. Read more about [CustomAttributeBuilder](//msdn.microsoft.com/en-us/library/system.reflection.emit.customattributebuilder).
+
+## Example: Injecting `IHandle` into the `View Model`
+
+In order to simplify devs' lives, you can let `ScreenInterceptor` inject an interface, whose calls are intercepted:
+
+```
+using Caliburn.Micro;
+using Caliburn.Micro.Contrib.Controller;
+using JetBrains.Annotations;
+
+public abstract class MainViewModel : Screen
+{
+  public sealed class Close {}
+}
+
+public sealed class MainController : ControllerBase<MainViewModel>,
+                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close>,
+                                     IScreenMixin<IHandle<MainViewModel.Close>>
+{
+  [UsedImplicitly]
+  [ScreenMethodLink(SkipInvocation = true)]
+  public void Handle([NotNull] MainViewModel mainViewModel,
+                     [NotNull] MainViewModel.Close message)
+  {
+    mainViewModel.TryClose();
+  }
+}
+```
+
+Now any controller (... actually, ...) can publish a `MainViewModel.Close`-instance on `IEventAggregator`, as every screen is auto subscribed to `IEventAggregator` in `ScreenInterceptor.CreateProxiedScreen`.
