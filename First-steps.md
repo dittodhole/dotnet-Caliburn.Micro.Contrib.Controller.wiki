@@ -243,6 +243,9 @@ public sealed class Bootstrapper : BootstrapperBase
   {
     this.Container.Singleton<IWindowManager, WindowManager>();
     this.Container.Singleton<IEventAggregator, EventAggregator>();
+    this.Container.Singleton<IControllerManager, ControllerManager>();
+    this.Container.Singleton<ILocator<ControllerBase>, Locator<ControllerBase>>();
+    this.Container.Singleton<ILocator<IWindowManager>, Locator<IWindowManager>>();
     this.Container.Singleton<DefaultDisplayNameRoutine>();
     this.Container.PerRequest<MainController>();
   }
@@ -250,7 +253,8 @@ public sealed class Bootstrapper : BootstrapperBase
   protected override void OnStartup(object sender,
                                     StartupEventArgs e)
   {
-    Controller.ShowWindowAsync<MainController>(); // should be also called in other controllers, aka screen flow logic :beers:
+    var controllerManager = IoC.Get<IControllerManager>();
+    controllerManager.ShowWindowAsync<MainController>(); // should be also called in other controllers, aka screen flow logic :beers:
   }
 
   // TODO protected override object GetInstance
