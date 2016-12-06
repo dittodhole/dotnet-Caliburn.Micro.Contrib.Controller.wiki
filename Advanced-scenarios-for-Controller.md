@@ -147,8 +147,7 @@ public abstract class MainViewModel : Screen
 }
 
 public sealed class MainController : ControllerBase<MainViewModel>,
-                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close>,
-                                     IScreenMixin<IHandle<MainViewModel.Close>>
+                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close>
 {
   [UsedImplicitly]
   [ScreenMethodLink(SkipInvocation = true)]
