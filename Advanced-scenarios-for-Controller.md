@@ -148,5 +148,5 @@ public class SomeControllerRoutine : ControllerRoutineBase,
 }
 ```
 
-> **Caution:** Please be aware, that you have to implement additional `NotifyOfPropertyChange`-calls in your `Controller routine`, as [DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) cannot intercept events at this very moment.
+> **Caution:** Please be aware, that you have to implement additional `NotifyOfPropertyChange`-calls in your `Controller routine`, as [DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) cannot intercept events at this very moment.  
 > **Caution:** You can define additional attributes to be injected on the class'-level but not on member-level.
