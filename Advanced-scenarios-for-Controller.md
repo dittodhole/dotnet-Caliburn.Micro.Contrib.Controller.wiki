@@ -124,6 +124,8 @@ Injecting additional behavior into the `View Model` can be useful for multiple r
 Mixins can be defined on a `Controller routine`:
 
 ```
+using System.Reflection.Emit;
+
 public class SomeControllerRoutine : ControllerRoutineBase,
                                      IControllerRoutineMixin<SomeControllerRoutine.Mixin>
 {
@@ -138,7 +140,13 @@ public class SomeControllerRoutine : ControllerRoutineBase,
     public string SomeProperty { get; set; }
     public void SomeMethod() { /* ... */ }
   }
+
+  public CustomAttributeBuilder[] GetCustomAttributeBuilders()
+  {
+    return new CustomAttributeBuilder[0];
+  }
 }
 ```
 
 > **Caution:** Please be aware, that you have to implement additional `NotifyOfPropertyChange`-calls in your `Controller routine`, as [DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) cannot intercept events at this very moment.
+> **Caution:** You can define additional attributes to be injected on the class'-level but not on member-level.
