@@ -8,5 +8,5 @@
 * [Advanced scenarios for `Controller`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller)
  * [Example: Adapt the creation of the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-adapt-the-creation-of-the-view-model)
  * [Example: Interact with a specific `Controller routine`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-interact-with-a-specific-controller-routine)
- * [Example: Injecting `IHandle` into the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-injecting-ihandle-into-the-view-model)
  * [Example: Mix in the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-mix-in-the-view-model)
+ * [Example: Injecting `IHandle` into the `View Model`](//github.com/dittodhole/dotnet-Caliburn.Micro.Contrib.Controller/wiki/Advanced-scenarios-for-Controller#example-injecting-ihandle-into-the-view-model)
