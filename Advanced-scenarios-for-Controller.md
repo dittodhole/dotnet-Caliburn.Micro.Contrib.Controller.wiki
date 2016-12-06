@@ -159,5 +159,3 @@ public sealed class MainController : ControllerBase<MainViewModel>,
   }
 }
 ```
-
-Now any controller (... actually, ...) can publish a `MainViewModel.Close`-instance on `IEventAggregator`, as every screen is auto subscribed to `IEventAggregator` in `ScreenInterceptor.CreateProxiedScreen`.
