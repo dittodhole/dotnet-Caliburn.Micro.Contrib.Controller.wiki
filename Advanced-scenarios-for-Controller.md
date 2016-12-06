@@ -103,10 +103,11 @@ public abstract class MainViewModel : Screen
 }
 
 public sealed class MainController : ControllerBase<MainViewModel>,
-                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close> // this is optional, just ensures a valid signature
+                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close>,
+                                     IScreenMixin<IHandle<MainViewModel.Close>>
 {
   [UsedImplicitly]
-  [ScreenMethodLink(SkipInvocation = true, InjectInterfaceDefinition = typeof(IHandle<MainViewModel.Close>))]
+  [ScreenMethodLink(SkipInvocation = true)]
   public void Handle([NotNull] MainViewModel mainViewModel,
                      [NotNull] MainViewModel.Close message)
   {
@@ -125,9 +126,12 @@ Mixins can be defined on a `Controller routine`:
 
 ```
 using System.Reflection.Emit;
+using Caliburn.Micro.Contrib.Controller;
 
 public class SomeControllerRoutine : ControllerRoutineBase,
-                                     IControllerRoutineMixin<SomeControllerRoutine.Mixin>
+                                     IScreenMixin<SomeControllerRoutine.Mixin>,
+                                     IScreenMixin<SomeControllerRoutine.IMixin>,
+                                     IScreenAttributesMixin
 {
   public interface IMixin
   {
@@ -143,7 +147,7 @@ public class SomeControllerRoutine : ControllerRoutineBase,
 
   public CustomAttributeBuilder[] GetCustomAttributeBuilders()
   {
-    return new CustomAttributeBuilder[0];
+    /* ... */
   }
 }
 ```
