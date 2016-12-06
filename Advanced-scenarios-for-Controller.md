@@ -127,6 +127,7 @@ Mixins can be defined on a `Controller routine`:
 ```
 using System.Reflection.Emit;
 using Caliburn.Micro.Contrib.Controller;
+using JetBrains.Annotations;
 
 public class SomeControllerRoutine : ControllerRoutineBase,
                                      IScreenMixin<SomeControllerRoutine.Mixin>,
@@ -145,6 +146,9 @@ public class SomeControllerRoutine : ControllerRoutineBase,
     public void SomeMethod() { /* ... */ }
   }
 
+  [Pure]
+  [NotNull]
+  [ItemNotNull]
   public CustomAttributeBuilder[] GetCustomAttributeBuilders()
   {
     /* ... */
