@@ -171,7 +171,7 @@ public class MainController : ControllerBase<MainViewModel>,
            routines) {}
 
   [UsedImplicitly]
-  [InterceptProxyMethod(SkipInvocation = true)]
+  [InterceptProxyMethod(CallBase = false)]
   public void Handle([NotNull] MainViewModel mainViewModel,
                      [NotNull] MainViewModel.Close message)
   {
