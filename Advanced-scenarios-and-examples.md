@@ -42,7 +42,7 @@ using Caliburn.Micro;
 using Caliburn.Micro.Contrib.Controller;
 using Jetbrains.Annotations;
 
-public sealed class MainController : ControllerBase<MainViewModel>
+public class MainController : ControllerBase<MainViewModel>
 {
   public MainController([NotNull] IScreenFactory screenFactory,
                         [NotNull] [ItemNotNull] params IRoutine[] routines)
@@ -86,7 +86,7 @@ You can declare interest in a specific `Controller routine` in your `Controller`
 using Caliburn.Micro.Contrib.Controller;
 using JetBrains.Annotations;
 
-public sealed class MainController : ControllerBase<MainViewModel>
+public class MainController : ControllerBase<MainViewModel>
 {
   public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine,
                         [NotNull] IScreenFactory screenFactory,
@@ -157,8 +157,8 @@ public abstract class MainViewModel : Screen
   public sealed class Close {}
 }
 
-public sealed class MainController : ControllerBase<MainViewModel>,
-                                     Intercept<MainViewModel>.IHandle<MainViewModel.Close>
+public class MainController : ControllerBase<MainViewModel>,
+                              Intercept<MainViewModel>.IHandle<MainViewModel.Close>
 {
   public MainController([NotNull] IScreenFactory screenFactory,
                         [NotNull] [ItemNotNull] params IRoutine[] routines)
