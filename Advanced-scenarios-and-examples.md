@@ -188,8 +188,8 @@ public class MainController : ControllerBase<MainViewModel>,
   /// <exception cref="ArgumentNullException"><paramref name="message" /> is <see langword="null" /></exception>
   [UsedImplicitly]
   [InterceptProxyMethod(CallBase = false)]
-  public void Handle([NotNull] MainViewModel screen,
-                     [NotNull] MainViewModel.Close message)
+  public void Handle(MainViewModel screen,
+                     MainViewModel.Close message)
   {
     if (screen == null)
     {
