@@ -18,10 +18,15 @@ using Caliburn.Micro;
 using Caliburn.Micro.Contrib.Controller;
 using Jetbrains.Annotations;
 
-public sealed class MainController : ControllerBase<MainViewModel>
+public class MainController : ControllerBase<MainViewModel>
 {
+  public MainController([NotNull] IScreenFactory screenFactory,
+                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+    : base(screenFactory,
+           routines) {}
+
   [NotNull]
-  public override Type GetScreenType([CanBeNull] object options)
+  public override Type GetScreenType([CanBeNull] object options = null)
   {
     return base.GetScreenType(options);
   }
@@ -30,7 +35,7 @@ public sealed class MainController : ControllerBase<MainViewModel>
 
 Just be aware that the returned `Type`-instance shall not be an interface, and has to implement `IScreen`.
 
-If you simply want to inject some properties, but leave the creation of the screen intact, override `CreateScreen`:
+If you simply want to inject some properties, but leave the creation of the screen intact, override `BuildUp`:
 
 ```
 using Caliburn.Micro;
@@ -39,11 +44,15 @@ using Jetbrains.Annotations;
 
 public sealed class MainController : ControllerBase<MainViewModel>
 {
-  [NotNull]
-  public override IScreen CreateScreen([CanBeNull] object options)
-  {
-    var screen = (MainViewModel) base.CreateScreen(options);
+  public MainController([NotNull] IScreenFactory screenFactory,
+                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+    : base(screenFactory,
+           routines) {}
 
+  [NotNull]
+  public override MainViewModel BuildUp([NotNull] MainViewModel screen,
+                                        [CanBeNull] object options = null)
+  {
     var creationOptions = options as CreationOptions;
     if (creationOptions != null)
     {
@@ -79,7 +88,11 @@ using JetBrains.Annotations;
 
 public sealed class MainController : ControllerBase<MainViewModel>
 {
-  public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine)
+  public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine,
+                        [NotNull] IScreenFactory screenFactory,
+                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+    : base(screenFactory,
+           routines)
   {
     this.DefaultDisplayNameRoutine = this.RegisterRoutine(defaultDisplayNameRoutine);
   }
@@ -147,8 +160,13 @@ public abstract class MainViewModel : Screen
 public sealed class MainController : ControllerBase<MainViewModel>,
                                      Intercept<MainViewModel>.IHandle<MainViewModel.Close>
 {
+  public MainController([NotNull] IScreenFactory screenFactory,
+                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+    : base(screenFactory,
+           routines) {}
+
   [UsedImplicitly]
-  [ScreenMethodLink(SkipInvocation = true)]
+  [InterceptProxyMethod(SkipInvocation = true)]
   public void Handle([NotNull] MainViewModel mainViewModel,
                      [NotNull] MainViewModel.Close message)
   {
