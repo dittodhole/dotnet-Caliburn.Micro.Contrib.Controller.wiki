@@ -88,12 +88,17 @@ using JetBrains.Annotations;
 
 public class MainController : ControllerBase<MainViewModel>
 {
+  /// <exception cref="ArgumentNullException"><paramref name="defaultDisplayNameRoutine" /> is <see langword="null" /></exception>
   public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine,
                         [NotNull] IScreenFactory screenFactory,
                         [NotNull] [ItemNotNull] params IRoutine[] routines)
     : base(screenFactory,
            routines)
   {
+    if (defaultDisplayNameRoutine== null)
+    {
+      throw new ArgumentNullException(nameof(defaultDisplayNameRoutine));
+    }
     this.DefaultDisplayNameRoutine = this.RegisterRoutine(defaultDisplayNameRoutine);
   }
 
