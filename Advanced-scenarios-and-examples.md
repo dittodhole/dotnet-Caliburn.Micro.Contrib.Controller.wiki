@@ -20,6 +20,8 @@ using Jetbrains.Annotations;
 
 public class MainController : ControllerBase<MainViewModel>
 {
+  /// <exception cref="ArgumentNullException"><paramref name="screenFactory" /> is <see langword="null" /></exception>
+  /// <exception cref="ArgumentNullException"><paramref name="routines" /> is <see langword="null" /></exception>
   public MainController([NotNull] IScreenFactory screenFactory,
                         [NotNull] [ItemNotNull] params IRoutine[] routines)
     : base(screenFactory,
@@ -44,6 +46,8 @@ using Jetbrains.Annotations;
 
 public class MainController : ControllerBase<MainViewModel>
 {
+  /// <exception cref="ArgumentNullException"><paramref name="screenFactory" /> is <see langword="null" /></exception>
+  /// <exception cref="ArgumentNullException"><paramref name="routines" /> is <see langword="null" /></exception>
   public MainController([NotNull] IScreenFactory screenFactory,
                         [NotNull] [ItemNotNull] params IRoutine[] routines)
     : base(screenFactory,
@@ -88,6 +92,8 @@ using JetBrains.Annotations;
 
 public class MainController : ControllerBase<MainViewModel>
 {
+  /// <exception cref="ArgumentNullException"><paramref name="screenFactory" /> is <see langword="null" /></exception>
+  /// <exception cref="ArgumentNullException"><paramref name="routines" /> is <see langword="null" /></exception>
   /// <exception cref="ArgumentNullException"><paramref name="defaultDisplayNameRoutine" /> is <see langword="null" /></exception>
   public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine,
                         [NotNull] IScreenFactory screenFactory,
@@ -165,6 +171,8 @@ public abstract class MainViewModel : Screen
 public class MainController : ControllerBase<MainViewModel>,
                               Intercept<MainViewModel>.IHandle<MainViewModel.Close>
 {
+  /// <exception cref="ArgumentNullException"><paramref name="screenFactory" /> is <see langword="null" /></exception>
+  /// <exception cref="ArgumentNullException"><paramref name="routines" /> is <see langword="null" /></exception>
   public MainController([NotNull] IScreenFactory screenFactory,
                         [NotNull] [ItemNotNull] params IRoutine[] routines)
     : base(screenFactory,
