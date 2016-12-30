@@ -184,12 +184,23 @@ public class MainController : ControllerBase<MainViewModel>,
     : base(screenFactory,
            routines) {}
 
+  /// <exception cref="ArgumentNullException"><paramref name="screen" /> is <see langword="null" /></exception>
+  /// <exception cref="ArgumentNullException"><paramref name="message" /> is <see langword="null" /></exception>
   [UsedImplicitly]
   [InterceptProxyMethod(CallBase = false)]
-  public void Handle([NotNull] MainViewModel mainViewModel,
+  public void Handle([NotNull] MainViewModel screen,
                      [NotNull] MainViewModel.Close message)
   {
-    mainViewModel.TryClose();
+    if (screen == null)
+    {
+      throw new ArgumentNullException(nameof(screen));
+    }
+    if (message == null)
+    {
+      throw new ArgumentNullException(nameof(message));
+    }
+
+    screen.TryClose();
   }
 }
 ```
