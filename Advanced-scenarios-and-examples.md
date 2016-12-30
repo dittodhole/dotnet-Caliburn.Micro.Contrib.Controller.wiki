@@ -27,7 +27,6 @@ public class MainController : ControllerBase<MainViewModel>
     : base(screenFactory,
            routines) {}
 
-  [NotNull]
   public override Type GetScreenType(object options = null)
   {
     return base.GetScreenType(options);
@@ -54,7 +53,6 @@ public class MainController : ControllerBase<MainViewModel>
            routines) {}
 
   /// <exception cref="ArgumentNullException"><paramref name="screen" /> is <see langword="null" /></exception>
-  [NotNull]
   public override MainViewModel BuildUp(MainViewModel screen,
                                         object options = null)
   {
@@ -149,9 +147,6 @@ public class SomeControllerRoutine : ControllerRoutineBase,
     public void SomeMethod() { /* ... */ }
   }
 
-  [Pure]
-  [NotNull]
-  [ItemNotNull]
   public CustomAttributeBuilder[] GetCustomAttributeBuilders()
   {
     /* ... */
