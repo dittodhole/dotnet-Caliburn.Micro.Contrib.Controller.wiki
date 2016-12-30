@@ -95,7 +95,7 @@ public class MainController : ControllerBase<MainViewModel>
     : base(screenFactory,
            routines)
   {
-    if (defaultDisplayNameRoutine== null)
+    if (defaultDisplayNameRoutine == null)
     {
       throw new ArgumentNullException(nameof(defaultDisplayNameRoutine));
     }
