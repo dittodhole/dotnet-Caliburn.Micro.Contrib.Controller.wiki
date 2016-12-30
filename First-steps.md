@@ -55,19 +55,19 @@ using JetBrains.Annotations;
 public sealed class MainController : ControllerBase<MainViewModel>
 {
   /// <remarks>Should be used to prepare <paramref name="screen" /></remarks>
-  public override void OnInitialize([NotNull] MainViewModel screen)
+  public override void OnInitialize(MainViewModel screen)
   {
     base.OnInitialize(screen);
   }
 
   /// <remarks>Should be used to attach events</remarks>
-  public override void OnActivate([NotNull] MainViewModel screen)
+  public override void OnActivate(MainViewModel screen)
   {
     base.OnActivate(screen);
   }
 
   /// <remarks>Should be used to detach events</remarks>
-  public override void OnDeactivate([NotNull] MainViewModel screen,
+  public override void OnDeactivate(MainViewModel screen,
                                     bool close)
   {
     base.OnDeactivate(screen,
@@ -75,16 +75,16 @@ public sealed class MainController : ControllerBase<MainViewModel>
   }
 
   /// <remarks>Should be used for funky UI stuff (like initial validation, initial focus, ... stuff ... :beers:)</remarks>
-  public override async Task OnViewReadyAsync([NotNull] MainViewModel screen,
-                                              [NotNull] object view)
+  public override async Task OnViewReadyAsync(MainViewModel screen,
+                                              object view)
   {
     await base.OnViewReadyAsync(screen,
                                 view)
               .ConfigureAwait(false);
   }
 
-  public override void OnClose([NotNull] MainViewModel screen,
-                                bool? dialogResult = null)
+  public override void OnClose(MainViewModel screen,
+                               bool? dialogResult = null)
   {
     base.OnClose(screen,
                  dialogResult);
@@ -129,19 +129,19 @@ using Caliburn.Micro.Contrib.Controller.ControllerRoutine;
 public sealed class DefaultDisplayNameRoutine : ControllerRoutineBase
 {
   /// <remarks>Should be used to prepare <paramref name="screen" /></remarks>
-  public override void OnInitialize([NotNull] IScreen screen)
+  public override void OnInitialize(IScreen screen)
   {
     base.OnInitialize(screen);
   }
 
   /// <remarks>Should be used to attach events</remarks>
-  public override void OnActivate([NotNull] IScreen screen)
+  public override void OnActivate(IScreen screen)
   {
     base.OnActivate(screen);
   }
 
   /// <remarks>Should be used to detach events</remarks>
-  public override void OnDeactivate([NotNull] IScreen screen,
+  public override void OnDeactivate(IScreen screen,
                                     bool close)
   {
     base.OnDeactivate(screen,
@@ -149,15 +149,15 @@ public sealed class DefaultDisplayNameRoutine : ControllerRoutineBase
   }
 
   /// <remarks>Should be used for funky UI stuff (like initial validation, initial focus, ... stuff ... :beers:)</remarks>
-  public override async Task OnViewReadyAsync([NotNull] IScreen screen,
-                                              [NotNull] object view)
+  public override async Task OnViewReadyAsync(IScreen screen,
+                                              object view)
   {
     await base.OnViewReadyAsync(screen,
                                 view)
               .ConfigureAwait(false);
   }
 
-  public override void OnClose([NotNull] IScreen screen,
+  public override void OnClose(IScreen screen,
                                bool? dialogResult = null)
   {
     base.OnClose(screen,
