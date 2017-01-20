@@ -23,7 +23,7 @@ public class MainController : ControllerBase<MainViewModel>
   /// <exception cref="ArgumentNullException"><paramref name="screenFactory" /> is <see langword="null" /></exception>
   /// <exception cref="ArgumentNullException"><paramref name="routines" /> is <see langword="null" /></exception>
   public MainController([NotNull] IScreenFactory screenFactory,
-                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+                        [NotNull] [ItemNotNull] ICollection<IRoutine> routines)
     : base(screenFactory,
            routines) {}
 
@@ -48,7 +48,7 @@ public class MainController : ControllerBase<MainViewModel>
   /// <exception cref="ArgumentNullException"><paramref name="screenFactory" /> is <see langword="null" /></exception>
   /// <exception cref="ArgumentNullException"><paramref name="routines" /> is <see langword="null" /></exception>
   public MainController([NotNull] IScreenFactory screenFactory,
-                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+                        [NotNull] [ItemNotNull] ICollection<IRoutine> routines)
     : base(screenFactory,
            routines) {}
 
@@ -101,7 +101,7 @@ public class MainController : ControllerBase<MainViewModel>
   /// <exception cref="ArgumentNullException"><paramref name="defaultDisplayNameRoutine" /> is <see langword="null" /></exception>
   public MainController([NotNull] DefaultDisplayNameRoutine defaultDisplayNameRoutine,
                         [NotNull] IScreenFactory screenFactory,
-                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+                        [NotNull] [ItemNotNull] ICollection<IRoutine> routines)
     : base(screenFactory,
            routines)
   {
@@ -175,7 +175,7 @@ public class MainController : ControllerBase<MainViewModel>,
   /// <exception cref="ArgumentNullException"><paramref name="screenFactory" /> is <see langword="null" /></exception>
   /// <exception cref="ArgumentNullException"><paramref name="routines" /> is <see langword="null" /></exception>
   public MainController([NotNull] IScreenFactory screenFactory,
-                        [NotNull] [ItemNotNull] params IRoutine[] routines)
+                        [NotNull] [ItemNotNull] ICollection<IRoutine> routines)
     : base(screenFactory,
            routines) {}
 
